@@ -1,0 +1,20 @@
+<?php
+session_name('SISWASESS');
+session_start();
+
+// hapus semua session siswa
+$_SESSION = array();
+
+if (ini_get("session.use_cookies")) {
+    $params = session_get_cookie_params();
+    setcookie(session_name(), '', time() - 42000,
+        $params["path"], $params["domain"],
+        $params["secure"], $params["httponly"]
+    );
+}
+
+session_destroy();
+
+// balikin ke halaman login
+header("Location: login-siswa.php");
+exit;
